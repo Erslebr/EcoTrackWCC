@@ -1,74 +1,946 @@
+
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="../assets/css/app.css"><link rel="stylesheet" href="../assets/css/dash.css"><link rel="icon" href="../assets/img/favicon.ico" sizes="any"><link rel="icon" type="image/png" href="../assets/img/favicon.png"><link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png"><meta name="theme-color" content="#0f5a36"><title>Dashboard · EcoTrack-WCC</title></head>
-<body><div class="shell"><nav class="rail" id="rail" aria-label="Main"></nav><script src="../assets/js/nav.js"></script>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="../assets/css/app.css">
+<link rel="stylesheet" href="../assets/css/dash.css">
+
+<link rel="icon" href="../assets/img/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="../assets/img/favicon.png">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+
+<meta name="theme-color" content="#0f5a36">
+<title>Dashboard · EcoTrack-WCC</title>
+</head>
+
+<body>
+
+<div class="shell">
+
+<nav class="rail" id="rail" aria-label="Main"></nav>
+<script src="../assets/js/nav.js"></script>
+
 <main class="dm">
+
+<!-- =====================================
+     DASHBOARD HEADER
+===================================== -->
+
 <header class="hero2">
- <div class="dscene"><img src="../assets/img/hero-island.svg" alt=""></div>
- <p class="crumb"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/></svg>Dashboard</p>
- <div class="hl"><h1>INTELLIGENT<br>CARBON MONITOR</h1><p>Welcome back, <span id="uName"></span>. AI-powered emission tracking for a sustainable campus.</p>
-  <div class="hg">
-   <article class="glass"><p>Vehicles<br>Today</p><a class="ar" href="#cctv" aria-label="Open live CCTV">↗</a><div><b id="sVeh">–</b><em id="cVeh"></em></div><div class="bar" title="Share of today's vehicles that came in"><i id="vbar"></i></div></article>
-   <article class="glass"><p>Aircraft<br>Operations Today</p><a class="ar" href="aircraft.html" aria-label="Log aircraft activity">↗</a><div><b id="sAir">–</b><em id="cAir"></em></div><svg class="spk" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><path id="spk" d="M0 28H100"/></svg></article>
-  </div></div>
- <div class="ht"><span class="dpill ok" id="sys" role="status"><i></i><span>System Online</span></span><a class="dav" id="av" href="account.html" aria-label="My account"></a></div>
- <div class="hb"><span id="clock"></span></div>
+
+    <div class="dscene">
+        <img src="../assets/img/hero-island.svg" alt="">
+    </div>
+
+    <p class="crumb">
+        <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="4" y="4" width="7" height="7" rx="1"/>
+            <rect x="13" y="4" width="7" height="7" rx="1"/>
+            <rect x="4" y="13" width="7" height="7" rx="1"/>
+            <rect x="13" y="13" width="7" height="7" rx="1"/>
+        </svg>
+        Dashboard
+    </p>
+
+    <div class="hl">
+
+        <h1>INTELLIGENT<br>CARBON MONITOR</h1>
+
+        <p>
+            Welcome back, <span id="uName"></span>.
+            AI-powered emission tracking for a sustainable campus.
+        </p>
+
+        <div class="hg">
+
+            <article class="glass">
+                <p>Vehicles<br>Today</p>
+
+                <a class="ar" href="#cctv" aria-label="Open live CCTV">↗</a>
+
+                <div>
+                    <b id="sVeh">–</b>
+                    <em id="cVeh"></em>
+                </div>
+
+                <div class="bar" title="Share of today's vehicles that came in">
+                    <i id="vbar"></i>
+                </div>
+            </article>
+
+            <article class="glass">
+                <p>Aircraft<br>Operations Today</p>
+
+                <a class="ar" href="aircraft.html" aria-label="Log aircraft activity">↗</a>
+
+                <div>
+                    <b id="sAir">–</b>
+                    <em id="cAir"></em>
+                </div>
+
+                <svg class="spk" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true">
+                    <path id="spk" d="M0 28H100"/>
+                </svg>
+            </article>
+
+        </div>
+    </div>
+
+    <div class="ht">
+
+        <span class="dpill ok" id="sys" role="status">
+            <i></i>
+        </span>
+
+        <a class="dav" id="av" href="account.html" aria-label="My account"></a>
+
+    </div>
+
+    <div class="hb">
+        <span id="clock"></span>
+    </div>
+
 </header>
-<article class="dc kpi"><span class="ic"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#leaf"/></svg></span><div><div><b id="sCo2">–</b><small>kgCO₂e</small><em id="cCo2"></em></div><p>Emissions Today</p></div></article>
-<article class="dc kpi"><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-6M7 15a5 5 0 1 1 1.5-9.7A4.5 4.5 0 0 1 17 6a4.5 4.5 0 0 1 0 9Z"/></svg></span><div><div><b id="sMon">–</b><small>tCO₂e</small><em id="cMon"></em></div><p>Carbon Footprint, This Month</p></div></article>
-<article class="dc kpi"><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16V11l2-5h10l2 5v5M3 16h18M7 19v-3M17 19v-3"/></svg></span><div><div><b><span id="kIn">0</span> / <span id="kOut">0</span></b><small>in / out</small></div><p>Vehicles at the Gate Today</p></div></article>
-<article class="dc mix"><div class="dh"><h2>Emission Mix</h2><span class="wk">Month</span></div><div class="dov"><svg class="donut" viewBox="0 0 180 180" role="img" aria-label="Share of monthly emissions: vehicles and aircraft"><circle class="trk" cx="90" cy="90" r="70"/><circle id="da" cx="90" cy="90" r="70" stroke="#9fd32a" stroke-dasharray="0 440" transform="rotate(-90 90 90)"/><circle id="dv" cx="90" cy="90" r="70" stroke="#26282a" stroke-dasharray="0 440" transform="rotate(-90 90 90)"/><use href="#leaf" x="72" y="44" width="36" height="36"/><text x="90" y="104" text-anchor="middle" class="t1"><tspan id="dTot">0</tspan> <tspan>tCO₂e</tspan></text><text x="90" y="124" text-anchor="middle" class="t2">Total Emissions</text></svg>
-  <ul class="dlg"><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16V11l2-5h10l2 5v5M3 16h18M7 19v-3M17 19v-3"/></svg><div><b>Ground Vehicles</b><span><strong id="pV">0%</strong><small id="tV"></small></span></div></li>
-  <li class="b"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14 3 11V9l7 1 3-6h2l-1 7 6 2v2l-6-1-1 5 2 1v1l-3-1-3 1v-1l2-1Z"/></svg><div><b>Aircraft Operations</b><span><strong id="pA">0%</strong><small id="tA"></small></span></div></li></ul></div></article>
-<article class="dc cam" id="cctv"><div class="dh"><h2>Live CCTV</h2><span class="dlive" id="live"><i></i><span>Offline</span></span></div>
- <div class="dcam"><div class="feed" id="camFeed" hidden></div><svg viewBox="0 0 480 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="cs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d6ebdc"/><stop offset="1" stop-color="#eaf3ea"/></linearGradient></defs><rect width="480" height="200" fill="url(#cs)"/>
-   <g fill="#4b9a5f"><ellipse cx="40" cy="80" rx="60" ry="46"/><ellipse cx="440" cy="84" rx="60" ry="46"/><ellipse cx="120" cy="92" rx="50" ry="34"/><ellipse cx="370" cy="94" rx="50" ry="34"/></g>
-   <polygon points="30,200 450,200 292,92 188,92" fill="#6a717a"/><polygon points="236,200 244,200 242,94 238,94" fill="#e8c547"/><g fill="#e9edf0"><polygon points="120,200 130,200 206,100 202,100"/><polygon points="350,200 360,200 278,100 274,100"/></g>
-   <g fill="#aeb8c0"><rect x="150" y="38" width="16" height="66"/><rect x="314" y="38" width="16" height="66"/><rect x="146" y="30" width="188" height="14" rx="3"/></g><rect x="206" y="32" width="68" height="10" fill="#6d7e8a"/>
-   <rect x="0" y="176" width="480" height="24" fill="#3e8a54" opacity=".55"/></svg>
-   <div class="dov2" id="camNote">Video preview not connected yet</div><div class="dcnt">Vehicles In: <b id="cIn">0</b> | Vehicles Out: <b id="cOut">0</b></div></div></article>
-<article class="dc cc"><div class="dh"><div><h2>Emission Trend</h2><p class="sub2">Daily CO₂e from vehicles and aircraft over the last 7 days.</p></div><span class="wk">Week</span></div>
- <div class="lgd"><span><i style="background:#9fd32a"></i>Peak</span><span><i style="background:#6f9bd6"></i>Steady</span><span><i style="background:#d98a5c"></i>Limited</span><span><i style="background:#6b7075"></i>Standby</span></div>
- <div class="lw"><div class="yx" id="yax" aria-hidden="true"></div><div class="lolli" id="trend" role="group" aria-label="Daily emissions, last 7 days. Select a day for its total."></div></div></article>
-<article class="dc bk"><div class="dh"><h2>Emission Breakdown</h2><span class="wk">Week</span></div>
- <div class="lgd"><span><i style="background:#26282a"></i>Vehicles</span><span><i style="background:#9fd32a"></i>Aircraft</span></div><div class="stk" id="stk" role="img" aria-label="Vehicle and aircraft emissions per day, last 7 days"></div></article>
-<article class="dc act"><div class="dh"><h2>Recent Activities</h2></div><ul class="dact" id="acts"></ul></article>
-</main></div>
+
+
+<!-- =====================================
+     KEY PERFORMANCE INDICATORS
+===================================== -->
+
+<article class="dc kpi">
+
+    <span class="ic">
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+            <use href="#leaf"/>
+        </svg>
+    </span>
+
+    <div>
+        <div>
+            <b id="sCo2">–</b>
+            <small>kgCO₂e</small>
+            <em id="cCo2"></em>
+        </div>
+
+        <p>Emissions Today</p>
+    </div>
+
+</article>
+
+
+<article class="dc kpi">
+
+    <span class="ic">
+        <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 21v-6M7 15a5 5 0 1 1 1.5-9.7A4.5 4.5 0 0 1 17 6a4.5 4.5 0 0 1 0 9Z"/>
+        </svg>
+    </span>
+
+    <div>
+        <div>
+            <b id="sMon">–</b>
+            <small>tCO₂e</small>
+            <em id="cMon"></em>
+        </div>
+
+        <p>Carbon Footprint, This Month</p>
+    </div>
+
+</article>
+
+
+<article class="dc kpi">
+
+    <span class="ic">
+        <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 16V11l2-5h10l2 5v5M3 16h18M7 19v-3M17 19v-3"/>
+        </svg>
+    </span>
+
+    <div>
+        <div>
+            <b>
+                <span id="kIn">0</span> /
+                <span id="kOut">0</span>
+            </b>
+
+            <small>in / out</small>
+        </div>
+
+        <p>Vehicles at the Gate Today</p>
+    </div>
+
+</article>
+
+
+<!-- =====================================
+     EMISSION MIX
+===================================== -->
+
+<article class="dc mix">
+
+    <div class="dh">
+        <h2>Emission Mix</h2>
+        <span class="wk">Month</span>
+    </div>
+
+    <div class="dov">
+
+        <svg class="donut" viewBox="0 0 180 180"
+             role="img"
+             aria-label="Share of monthly emissions: vehicles and aircraft">
+
+            <circle class="trk" cx="90" cy="90" r="70"/>
+
+            <circle id="da"
+                    cx="90" cy="90" r="70"
+                    stroke="#9fd32a"
+                    stroke-dasharray="0 440"
+                    transform="rotate(-90 90 90)"/>
+
+            <circle id="dv"
+                    cx="90" cy="90" r="70"
+                    stroke="#26282a"
+                    stroke-dasharray="0 440"
+                    transform="rotate(-90 90 90)"/>
+
+            <use href="#leaf" x="72" y="44" width="36" height="36"/>
+
+            <text x="90" y="104" text-anchor="middle" class="t1">
+                <tspan id="dTot">0</tspan>
+                <tspan>tCO₂e</tspan>
+            </text>
+
+            <text x="90" y="124" text-anchor="middle" class="t2">
+                Total Emissions
+            </text>
+
+        </svg>
+
+        <ul class="dlg">
+
+            <li>
+                <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 16V11l2-5h10l2 5v5M3 16h18M7 19v-3M17 19v-3"/>
+                </svg>
+
+                <div>
+                    <b>Ground Vehicles</b>
+
+                    <span>
+                        <strong id="pV">0%</strong>
+                        <small id="tV"></small>
+                    </span>
+                </div>
+            </li>
+
+            <li class="b">
+
+                <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M10 14 3 11V9l7 1 3-6h2l-1 7 6 2v2l-6-1-1 5 2 1v1l-3-1-3 1v-1l2-1Z"/>
+                </svg>
+
+                <div>
+                    <b>Aircraft Operations</b>
+
+                    <span>
+                        <strong id="pA">0%</strong>
+                        <small id="tA"></small>
+                    </span>
+                </div>
+
+            </li>
+
+        </ul>
+
+    </div>
+
+</article>
+
+
+<!-- =====================================
+     LIVE CCTV CAMERA
+===================================== -->
+
+<article class="dc cam" id="cctv">
+
+    <div class="dh">
+
+        <h2>Live CCTV</h2>
+
+        <span class="dlive" id="live">
+            <i></i>
+        </span>
+
+    </div>
+
+    <div class="dcam">
+
+        <!-- Python MJPEG video stream -->
+        <div class="feed" id="camFeed" hidden>
+
+            <img
+                id="cameraImage"
+                src=""
+                alt="EcoTrack Live Camera"
+            >
+
+        </div>
+
+        <!-- Existing camera placeholder -->
+        <svg id="camPlaceholder"
+             viewBox="0 0 480 200"
+             preserveAspectRatio="xMidYMid slice"
+             aria-hidden="true">
+
+            <defs>
+                <linearGradient id="cs" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#d6ebdc"/>
+                    <stop offset="1" stop-color="#eaf3ea"/>
+                </linearGradient>
+            </defs>
+
+            <rect width="480" height="200" fill="url(#cs)"/>
+
+            <g fill="#4b9a5f">
+                <ellipse cx="40" cy="80" rx="60" ry="46"/>
+                <ellipse cx="440" cy="84" rx="60" ry="46"/>
+                <ellipse cx="120" cy="92" rx="50" ry="34"/>
+                <ellipse cx="370" cy="94" rx="50" ry="34"/>
+            </g>
+
+            <polygon points="30,200 450,200 292,92 188,92" fill="#6a717a"/>
+            <polygon points="236,200 244,200 242,94 238,94" fill="#e8c547"/>
+
+            <g fill="#e9edf0">
+                <polygon points="120,200 130,200 206,100 202,100"/>
+                <polygon points="350,200 360,200 278,100 274,100"/>
+            </g>
+
+            <g fill="#aeb8c0">
+                <rect x="150" y="38" width="16" height="66"/>
+                <rect x="314" y="38" width="16" height="66"/>
+                <rect x="146" y="30" width="188" height="14" rx="3"/>
+            </g>
+
+            <rect x="206" y="32" width="68" height="10" fill="#6d7e8a"/>
+            <rect x="0" y="176" width="480" height="24" fill="#3e8a54" opacity=".55"/>
+
+        </svg>
+
+        <div class="dov2" id="camNote">
+            Waiting for camera connection...
+        </div>
+
+        <div class="dcnt">
+            Vehicles In: <b id="cIn">0</b>
+            |
+            Vehicles Out: <b id="cOut">0</b>
+        </div>
+
+    </div>
+
+</article>
+
+
+<!-- =====================================
+     EMISSION TREND
+===================================== -->
+
+<article class="dc cc">
+
+    <div class="dh">
+
+        <div>
+            <h2>Emission Trend</h2>
+
+            <p class="sub2">
+                Daily CO₂e from vehicles and aircraft over the last 7 days.
+            </p>
+        </div>
+
+        <span class="wk">Week</span>
+
+    </div>
+
+    <div class="lgd">
+        <span><i style="background:#9fd32a"></i>Peak</span>
+        <span><i style="background:#6f9bd6"></i>Steady</span>
+        <span><i style="background:#d98a5c"></i>Limited</span>
+        <span><i style="background:#6b7075"></i>Standby</span>
+    </div>
+
+    <div class="lw">
+
+        <div class="yx" id="yax" aria-hidden="true"></div>
+
+        <div class="lolli"
+             id="trend"
+             role="group"
+             aria-label="Daily emissions, last 7 days. Select a day for its total.">
+        </div>
+
+    </div>
+
+</article>
+
+
+<!-- =====================================
+     EMISSION BREAKDOWN
+===================================== -->
+
+<article class="dc bk">
+
+    <div class="dh">
+        <h2>Emission Breakdown</h2>
+        <span class="wk">Week</span>
+    </div>
+
+    <div class="lgd">
+        <span><i style="background:#26282a"></i>Vehicles</span>
+        <span><i style="background:#9fd32a"></i>Aircraft</span>
+    </div>
+
+    <div class="stk"
+         id="stk"
+         role="img"
+         aria-label="Vehicle and aircraft emissions per day, last 7 days">
+    </div>
+
+</article>
+
+
+<!-- =====================================
+     RECENT ACTIVITIES
+===================================== -->
+
+<article class="dc act">
+
+    <div class="dh">
+        <h2>Recent Activities</h2>
+    </div>
+
+    <ul class="dact" id="acts"></ul>
+
+</article>
+
+</main>
+</div>
+
+
+<!-- =====================================
+     DASHBOARD JAVASCRIPT
+===================================== -->
+
 <script>
-const $=id=>document.getElementById(id),{esc}=U;
-const num=(x,d=1)=>Number(x).toLocaleString(undefined,{minimumFractionDigits:0,maximumFractionDigits:d});
-const tco2=kg=>{const x=kg/1000;return x.toLocaleString(undefined,{minimumFractionDigits:x<10?2:1,maximumFractionDigits:x<10?2:1})};
-const ic=p=>'<svg class="i" viewBox="0 0 24 24" aria-hidden="true">'+p+'</svg>';
-const CAR=ic('<path d="M5 16V11l2-5h10l2 5v5M3 16h18M7 19v-3M17 19v-3"/>'),PLANE=ic('<path d="M10 14 3 11V9l7 1 3-6h2l-1 7 6 2v2l-6-1-1 5 2 1v1l-3-1-3 1v-1l2-1Z"/>');
-function chg(id,p,goodDown){const e=$(id);if(p===null){e.textContent='';return}
- e.textContent=(p>=0?'↑ +':'↓ ')+p+'%';e.className=(goodDown?p<=0:p>=0)?'good':'bad'}
-function clock(){const d=new Date();$('clock').innerHTML='<svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:17px;height:17px"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></svg>'+
- d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})+' • '+d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})}
-function trend(days){
- const tot=days.map(d=>d.v+d.a),mx=Math.max(1,...tot);let sel=tot.indexOf(Math.max(...tot));
- const draw=()=>{$('trend').innerHTML=days.map((d,i)=>{const r=tot[i]/mx,c=r>=1?'pk':r>=.66?'st':r>=.33?'lm':'sb';
-  return `<button type="button" class="d ${c}${i===sel?' on':''}" data-i="${i}" aria-label="${esc(d.d)}: ${num(tot[i])} kg CO2e"><span class="sw"><span class="stem" style="height:${(r*100).toFixed(1)}%"><i class="pt"></i>${i===sel?`<em class="tip">${num(tot[i])} kg</em>`:''}</span></span><span class="lab">${esc(d.d.slice(0,2))}</span></button>`}).join('')};
- $('trend').onclick=e=>{const b=e.target.closest('.d');if(b){sel=+b.dataset.i;draw()}};draw();
- $('yax').innerHTML=[0,.5,1].map(f=>`<span>${num(mx*f,0)}</span>`).join('');
- $('stk').innerHTML=days.map(d=>`<div class="c2"><div class="sg"><span class="a" style="height:${d.a/mx*100}%"></span><span class="v" style="height:${d.v/mx*100}%"></span></div><small>${esc(d.d.slice(0,2))}</small></div>`).join('');
- const m=Math.max(1,...days.map(d=>d.a));$('spk').setAttribute('d',days.map((d,i)=>(i?'L':'M')+(i*100/6).toFixed(1)+','+(28-d.a/m*26).toFixed(1)).join(''))}
-function render(D){
- const t=D.today;$('sVeh').textContent=num(t.vehicles,0);$('sAir').textContent=num(t.aircraft,0);$('sCo2').textContent=num(t.co2e);$('sMon').textContent=tco2(D.month.total);
- chg('cVeh',D.pct.veh,false);chg('cAir',D.pct.air,false);chg('cCo2',D.pct.co2,true);chg('cMon',D.pct.month,true);
- const tot=D.month.total,pv=tot?D.month.veh/tot:0,C=2*Math.PI*70;
- $('dv').setAttribute('stroke-dasharray',pv*C+' '+C);$('da').setAttribute('stroke-dasharray',(1-pv)*C+' '+C);$('da').setAttribute('stroke-dashoffset',-pv*C);
- $('dTot').textContent=tco2(tot);
- $('pV').textContent=tot?(pv*100).toFixed(1)+'%':'0%';$('tV').textContent='('+tco2(D.month.veh)+' tCO₂e)';
- $('pA').textContent=tot?((1-pv)*100).toFixed(1)+'%':'0%';$('tA').textContent='('+tco2(D.month.air)+' tCO₂e)';
- trend(D.days);
- $('cIn').textContent=num(t.in,0);$('cOut').textContent=num(t.out,0);$('kIn').textContent=num(t.in,0);$('kOut').textContent=num(t.out,0);$('vbar').style.width=(t.in+t.out?t.in/(t.in+t.out)*100:0)+'%';
- const lv=$('live');lv.className='dlive'+(D.live?' on':'');lv.lastChild.textContent=D.live?'Live':'Offline';
- $('acts').innerHTML=D.activity.length?D.activity.map(a=>`<li><span class="aic ${esc(a.k)}">${a.k==='vehicle'?CAR:PLANE}</span><div><b>${esc(a.title)}</b><small>${esc(a.sub)}</small></div></li>`).join(''):'<li class="empty">No activity yet.</li>';
+
+const $ = id => document.getElementById(id);
+const { esc } = U;
+
+
+// =====================================
+// NUMBER FORMATTING
+// =====================================
+
+const num = (x, d = 1) =>
+    Number(x).toLocaleString(undefined, {
+        minimumFractionDigits: 0,
+        maximumFractionDigits: d
+    });
+
+
+const tco2 = kg => {
+
+    const x = kg / 1000;
+
+    return x.toLocaleString(undefined, {
+        minimumFractionDigits: x < 10 ? 2 : 1,
+        maximumFractionDigits: x < 10 ? 2 : 1
+    });
+
+};
+
+
+const ic = p =>
+    '<svg class="i" viewBox="0 0 24 24" aria-hidden="true">' +
+    p +
+    '</svg>';
+
+
+const CAR = ic(
+    '<path d="M5 16V11l2-5h10l2 5v5M3 16h18M7 19v-3M17 19v-3"/>'
+);
+
+const PLANE = ic(
+    '<path d="M10 14 3 11V9l7 1 3-6h2l-1 7 6 2v2l-6-1-1 5 2 1v1l-3-1-3 1v-1l2-1Z"/>'
+);
+
+
+// =====================================
+// CHANGE INDICATORS
+// =====================================
+
+function chg(id, p, goodDown) {
+
+    const e = $(id);
+
+    if (p === null) {
+        e.textContent = '';
+        return;
+    }
+
+    e.textContent = (p >= 0 ? '↑ +' : '↓ ') + p + '%';
+
+    e.className = (goodDown ? p <= 0 : p >= 0)
+        ? 'good'
+        : 'bad';
+
 }
-// Live feed: set this to your camera's MJPEG/HTTP image stream URL (e.g. 'http://192.168.1.50:8080/video'). Empty = placeholder.
-const CCTV_STREAM='';
-if(CCTV_STREAM){const im=new Image();im.alt='Live gate camera';im.onload=()=>{$('camFeed').replaceChildren(im);$('camFeed').hidden=false;$('camNote').hidden=true};im.src=CCTV_STREAM}
-function sys(ok){const s=$('sys');s.className='dpill '+(ok?'ok':'bad');s.lastChild.textContent=ok?'System Online':'System Offline'}
-function load(){fetch('../api/dashboard.php').then(r=>r.json()).then(d=>{if(d.error)throw 0;sys(true);render(d)}).catch(()=>sys(false))}
-U.me.then(m=>{$('uName').textContent=m.name;$('av').textContent=m.name.trim().split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase()});
-clock();setInterval(clock,30000);load();setInterval(load,5000);
-</script></body></html>
+
+
+// =====================================
+// CLOCK
+// =====================================
+
+function clock() {
+
+    const d = new Date();
+
+    $('clock').innerHTML =
+        '<svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:17px;height:17px">' +
+        '<rect x="4" y="5" width="16" height="15" rx="2"/>' +
+        '<path d="M4 10h16M8 3v4M16 3v4"/>' +
+        '</svg>' +
+        d.toLocaleDateString('en-US', {
+            month: 'short',
+            day: 'numeric',
+            year: 'numeric'
+        }) +
+        ' • ' +
+        d.toLocaleTimeString('en-US', {
+            hour: 'numeric',
+            minute: '2-digit'
+        });
+
+}
+
+
+// =====================================
+// EMISSION CHARTS
+// =====================================
+
+function trend(days) {
+
+    const tot = days.map(d => d.v + d.a);
+
+    const mx = Math.max(1, ...tot);
+
+    let sel = tot.indexOf(Math.max(...tot));
+
+
+    const draw = () => {
+
+        $('trend').innerHTML = days.map((d, i) => {
+
+            const r = tot[i] / mx;
+
+            const c =
+                r >= 1 ? 'pk' :
+                r >= 0.66 ? 'st' :
+                r >= 0.33 ? 'lm' :
+                'sb';
+
+            return `
+                <button type="button"
+                    class="d ${c}${i === sel ? ' on' : ''}"
+                    data-i="${i}"
+                    aria-label="${esc(d.d)}: ${num(tot[i])} kg CO2e">
+
+                    <span class="sw">
+                        <span class="stem" style="height:${(r * 100).toFixed(1)}%">
+                            <i class="pt"></i>
+
+                            ${i === sel
+                                ? `<em class="tip">${num(tot[i])} kg</em>`
+                                : ''
+                            }
+
+                        </span>
+                    </span>
+
+                    <span class="lab">${esc(d.d.slice(0, 2))}</span>
+
+                </button>
+            `;
+
+        }).join('');
+
+    };
+
+
+    $('trend').onclick = e => {
+
+        const b = e.target.closest('.d');
+
+        if (b) {
+            sel = +b.dataset.i;
+            draw();
+        }
+
+    };
+
+
+    draw();
+
+
+    $('yax').innerHTML = [0, 0.5, 1]
+        .map(f => `<span>${num(mx * f, 0)}</span>`)
+        .join('');
+
+
+    $('stk').innerHTML = days.map(d => `
+
+        <div class="c2">
+
+            <div class="sg">
+
+                <span class="a"
+                    style="height:${d.a / mx * 100}%">
+                </span>
+
+                <span class="v"
+                    style="height:${d.v / mx * 100}%">
+                </span>
+
+            </div>
+
+            <small>${esc(d.d.slice(0, 2))}</small>
+
+        </div>
+
+    `).join('');
+
+
+    const m = Math.max(1, ...days.map(d => d.a));
+
+    $('spk').setAttribute(
+        'd',
+        days.map((d, i) =>
+            (i ? 'L' : 'M') +
+            (i * 100 / 6).toFixed(1) +
+            ',' +
+            (28 - d.a / m * 26).toFixed(1)
+        ).join('')
+    );
+
+}
+
+
+// =====================================
+// DASHBOARD DATA RENDERING
+// =====================================
+
+function render(D) {
+
+    const t = D.today;
+
+    $('sVeh').textContent = num(t.vehicles, 0);
+    $('sAir').textContent = num(t.aircraft, 0);
+    $('sCo2').textContent = num(t.co2e);
+    $('sMon').textContent = tco2(D.month.total);
+
+
+    chg('cVeh', D.pct.veh, false);
+    chg('cAir', D.pct.air, false);
+    chg('cCo2', D.pct.co2, true);
+    chg('cMon', D.pct.month, true);
+
+
+    const tot = D.month.total;
+
+    const pv = tot ? D.month.veh / tot : 0;
+
+    const C = 2 * Math.PI * 70;
+
+
+    $('dv').setAttribute(
+        'stroke-dasharray',
+        pv * C + ' ' + C
+    );
+
+    $('da').setAttribute(
+        'stroke-dasharray',
+        (1 - pv) * C + ' ' + C
+    );
+
+    $('da').setAttribute(
+        'stroke-dashoffset',
+        -pv * C
+    );
+
+
+    $('dTot').textContent = tco2(tot);
+
+    $('pV').textContent = tot
+        ? (pv * 100).toFixed(1) + '%'
+        : '0%';
+
+    $('tV').textContent =
+        '(' + tco2(D.month.veh) + ' tCO₂e)';
+
+
+    $('pA').textContent = tot
+        ? ((1 - pv) * 100).toFixed(1) + '%'
+        : '0%';
+
+    $('tA').textContent =
+        '(' + tco2(D.month.air) + ' tCO₂e)';
+
+
+    trend(D.days);
+
+
+    // Vehicle counts
+    $('cIn').textContent = num(t.in, 0);
+    $('cOut').textContent = num(t.out, 0);
+
+    $('kIn').textContent = num(t.in, 0);
+    $('kOut').textContent = num(t.out, 0);
+
+
+    $('vbar').style.width =
+        (t.in + t.out
+            ? t.in / (t.in + t.out) * 100
+            : 0
+        ) + '%';
+
+
+    // Recent activities
+    $('acts').innerHTML = D.activity.length
+
+        ? D.activity.map(a => `
+
+            <li>
+
+                <span class="aic ${esc(a.k)}">
+                    ${a.k === 'vehicle' ? CAR : PLANE}
+                </span>
+
+                <div>
+                    <b>${esc(a.title)}</b>
+                    <small>${esc(a.sub)}</small>
+                </div>
+
+            </li>
+
+        `).join('')
+
+        : '<li class="empty">No activity yet.</li>';
+
+}
+
+
+// =====================================
+// PYTHON CAMERA CONNECTION
+// =====================================
+
+const CCTV_STREAM = 'http://localhost:5000/video_feed';
+const CCTV_STATUS = 'http://localhost:5000/camera_status';
+
+let cameraWasOnline = false;
+
+
+function showCameraOffline(message) {
+
+    $('live').className = 'dlive';
+    $('live').lastChild.textContent = 'Offline';
+
+    $('camFeed').hidden = true;
+    $('camPlaceholder').hidden = false;
+
+    $('camNote').hidden = false;
+    $('camNote').textContent = message;
+
+    $('cameraImage').removeAttribute('src');
+
+}
+
+
+async function updateCameraStatus() {
+
+    try {
+
+        const response = await fetch(CCTV_STATUS, {
+            cache: 'no-store'
+        });
+
+        if (!response.ok) {
+            throw new Error('Camera status unavailable');
+        }
+
+        const data = await response.json();
+
+        const online = data.online === true;
+
+
+        // Update camera status indicator
+        $('live').className = 'dlive' + (online ? ' on' : '');
+
+        $('live').lastChild.textContent =
+            online ? 'Live' : 'Offline';
+
+
+        if (online) {
+
+            $('camNote').hidden = true;
+            $('camPlaceholder').hidden = true;
+
+            $('camFeed').hidden = false;
+
+
+            // Start or reconnect MJPEG stream
+            if (!cameraWasOnline) {
+
+                $('cameraImage').src =
+                    CCTV_STREAM + '?t=' + Date.now();
+
+            }
+
+        } else {
+
+            $('camFeed').hidden = true;
+            $('camPlaceholder').hidden = false;
+
+            $('camNote').hidden = false;
+            $('camNote').textContent = 'Camera Offline';
+
+            $('cameraImage').removeAttribute('src');
+
+        }
+
+
+        cameraWasOnline = online;
+
+    } catch (error) {
+
+        showCameraOffline(
+            'Python camera server unavailable'
+        );
+
+        cameraWasOnline = false;
+
+    }
+
+}
+
+
+// If the video stream fails, allow the next status check to retry it
+$('cameraImage').onerror = () => {
+
+    $('camFeed').hidden = true;
+    $('camPlaceholder').hidden = false;
+
+    $('camNote').hidden = false;
+    $('camNote').textContent = 'Unable to load camera stream';
+
+    cameraWasOnline = false;
+
+};
+
+
+// Check camera immediately and every 3 seconds
+updateCameraStatus();
+
+setInterval(updateCameraStatus, 3000);
+
+
+// =====================================
+// SYSTEM STATUS
+// =====================================
+
+function sys(ok) {
+
+    const s = $('sys');
+
+    s.className = 'dpill ' + (ok ? 'ok' : 'bad');
+
+    s.lastChild.textContent =
+        ok ? 'System Online' : 'System Offline';
+
+}
+
+
+// =====================================
+// LOAD DASHBOARD API
+// =====================================
+
+function load() {
+
+    fetch('../api/dashboard.php')
+
+        .then(r => r.json())
+
+        .then(d => {
+
+            if (d.error) {
+                throw new Error(d.error);
+            }
+
+            sys(true);
+
+            render(d);
+
+        })
+
+        .catch(error => {
+
+            console.error('Dashboard API error:', error);
+
+            sys(false);
+
+        });
+
+}
+
+
+// =====================================
+// USER PROFILE
+// =====================================
+
+U.me.then(m => {
+
+    $('uName').textContent = m.name;
+
+    $('av').textContent = m.name
+        .trim()
+        .split(/\s+/)
+        .map(w => w[0])
+        .slice(0, 2)
+        .join('')
+        .toUpperCase();
+
+});
+
+
+// =====================================
+// START DASHBOARD
+// =====================================
+
+clock();
+
+setInterval(clock, 30000);
+
+load();
+
+setInterval(load, 5000);
+
+</script>
+
+</body>
+</html>
