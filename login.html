@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="assets/img/favicon.ico" sizes="any"><link rel="icon" type="image/png" href="assets/img/favicon.png"><link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png"><meta name="theme-color" content="#0f5a36"><title>Sign in · EcoTrack-WCC</title>
+<style>
+:root{--bg:#f6faf6;--g:#0f5a36;--ink:#0f2433;--mute:#5d6e65;--line:#cddad2;--ok:#1e8a4a}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{font-family:Manrope,system-ui,sans-serif;color:var(--ink);background:var(--bg);display:grid;grid-template-columns:1.05fr 1fr;min-height:100vh;overflow-x:hidden}
+.art{position:relative;background:#e4f3ec url(assets/img/login-scene-light.svg) 0 50%/cover no-repeat;border-radius:0 40px 40px 0}
+.brand{position:absolute;left:clamp(20px,3vw,44px);top:clamp(18px,3vh,36px);display:flex;align-items:center;gap:12px;font-weight:800;font-size:20px;letter-spacing:-.3px;color:var(--g)}
+.brand img{height:clamp(40px,4vw,58px);width:auto;display:block}
+.panel{display:grid;place-items:center;padding:32px clamp(24px,6vw,96px)}
+form{width:100%;max-width:400px}
+h1{font-size:clamp(32px,2.8vw,42px);font-weight:800;letter-spacing:-1px;text-align:left}
+.lead{color:var(--mute);font-size:16px;margin-top:10px}
+.fld{margin-top:34px}
+label{display:block;font-size:14px;font-weight:700;color:var(--ink)}
+input[type=email],input[type=password],input[type=text]{width:100%;margin-top:6px;padding:10px 0 12px;font:500 16px Manrope,system-ui,sans-serif;color:var(--ink);background:transparent;border:0;border-bottom:1.5px solid var(--line);border-radius:0;outline:0;transition:border-color .15s}
+input::placeholder{color:#94a49b}
+input:focus{border-bottom-color:var(--ok)}
+input:-webkit-autofill{-webkit-text-fill-color:var(--ink);transition:background-color 9999s}
+.pw{position:relative}.pw input{padding-right:44px}
+.eye{position:absolute;right:0;bottom:6px;width:34px;height:34px;display:grid;place-items:center;background:none;border:0;color:#7d8f85;cursor:pointer;border-radius:8px}
+.eye:hover{color:var(--g)}.eye svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:20px}
+.chk{display:flex;align-items:center;gap:10px;color:var(--mute);font-weight:600;cursor:pointer;margin:0;font-size:14px}
+.chk input{appearance:none;-webkit-appearance:none;width:18px;height:18px;border:1.5px solid #9fb3a8;border-radius:5px;background:#fff;margin:0;display:grid;place-items:center;cursor:pointer;flex:none}
+.chk input:checked{background:var(--g);border-color:var(--g)}
+.chk input:checked::after{content:"";width:9px;height:5px;border:2px solid #fff;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+.lnk{background:none;border:0;color:var(--g);font:700 14px Manrope,system-ui,sans-serif;cursor:pointer;padding:0}
+.lnk:hover{text-decoration:underline}
+.err{min-height:20px;margin-top:14px;color:#b3402a;font-size:14px;font-weight:600}
+.go{width:100%;margin-top:8px;padding:16px;border:0;border-radius:99px;background:var(--g);color:#fff;font:700 16px Manrope,system-ui,sans-serif;cursor:pointer;box-shadow:0 8px 20px #0f5a3633;transition:background .15s,transform .05s}
+.go:hover{background:#0b4a2c}.go:active{transform:translateY(1px)}.go[disabled]{opacity:.65;cursor:wait}
+.foot{margin-top:22px;font-size:14px;color:var(--mute);text-align:center}.foot .lnk{margin-left:6px}
+.back{display:block;text-align:center;margin-top:18px;color:var(--mute);font-size:14px;text-decoration:none;font-weight:600}.back:hover{color:var(--g)}
+.note{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 20px;border-radius:99px;font-size:14px;font-weight:600;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw;text-align:center}.note.show{opacity:1}
+a:focus-visible,button:focus-visible{outline:3px solid #2bc063;outline-offset:3px}
+.mbrand{display:none}
+@media(max-width:820px){body{grid-template-columns:1fr}.art{display:none}.mbrand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;color:var(--g);margin-bottom:28px}.mbrand img{height:40px;width:auto}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body>
+<svg style="position:absolute;width:0;height:0" aria-hidden="true"><symbol id="leaf" viewBox="0 0 64 64"><path d="M32 58C14 54 6 38 10 18c18 0 26 14 22 40Z" fill="#46d273"/><path d="M32 58c-2-22 8-36 26-38 2 20-8 34-26 38Z" fill="#1a9a4b"/><path d="M32 58C28 44 22 32 12 22M32 58c1-14 8-26 22-34" stroke="#fff" stroke-opacity=".6" stroke-width="1.6" fill="none"/></symbol></svg>
+<div class="art"><div class="brand"><img src="assets/img/logo-horizontal.png" alt="EcoTrack-WCC"></div></div>
+<main class="panel">
+ <form id="f" novalidate>
+  <div class="mbrand"><img src="assets/img/logo-horizontal.png" alt="EcoTrack-WCC"></div>
+  <h1>Welcome back</h1>
+  <p class="lead">Please enter your details.</p>
+  <div class="fld"><label for="email">E-mail</label><input id="email" type="email" placeholder="Enter your e-mail" autocomplete="username" autofocus></div>
+  <div class="fld" style="margin-top:28px"><label for="pw">Password</label>
+   <div class="pw"><input id="pw" type="password" placeholder="Enter your password" autocomplete="current-password">
+    <button class="eye" id="eye" type="button" aria-label="Show password" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div>
+  <div class="row"><label class="chk"><input type="checkbox" id="rem"> Remember me</label><button class="lnk" type="button" id="forgot">Forgot your password?</button></div>
+  <div class="err" id="err" role="alert"></div>
+  <button class="go" id="go" type="submit">Log in</button>
+  <p class="foot">Don’t have an account?<button class="lnk" type="button" id="reg">Register here</button></p>
+  <a class="back" href="index.html">← Back to home</a>
+ </form>
+</main>
+<div class="note" id="note" role="status"></div>
+<script>
+const $=id=>document.getElementById(id);
+let nt;const say=m=>{const n=$('note');n.textContent=m;n.classList.add('show');clearTimeout(nt);nt=setTimeout(()=>n.classList.remove('show'),3200)};
+try{const s=localStorage.getItem('eco-email');if(s){$('email').value=s;$('rem').checked=true;$('pw').focus()}}catch(e){}
+$('eye').onclick=()=>{const p=$('pw'),show=p.type==='password';p.type=show?'text':'password';$('eye').setAttribute('aria-pressed',show);$('eye').setAttribute('aria-label',show?'Hide password':'Show password')};
+$('forgot').onclick=()=>say('Please ask a WCC administrator to reset your password.');
+$('reg').onclick=()=>say('Accounts are created by a WCC administrator.');
+$('f').onsubmit=async e=>{e.preventDefault();$('err').textContent='';
+ if(!$('email').value.trim()||!$('pw').value){$('err').textContent='Enter your e-mail and password.';return}
+ const b=$('go');b.disabled=true;
+ try{const r=await fetch('api/auth.php?action=login',{method:'POST',headers:{'Content-Type':'application/json','X-Requested-With':'fetch'},body:JSON.stringify({email:$('email').value,password:$('pw').value})});
+  const j=await r.json();if(!r.ok){$('err').textContent=j.error;b.disabled=false;return}
+  try{$('rem').checked?localStorage.setItem('eco-email',$('email').value.trim()):localStorage.removeItem('eco-email')}catch(e){}
+  location.href='pages/dashboard.html'}
+ catch{$('err').textContent='Cannot reach the server. Is Apache running?';b.disabled=false}};
+</script></body></html>

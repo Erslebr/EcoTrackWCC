@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="assets/img/favicon.ico" sizes="any"><link rel="icon" type="image/png" href="assets/img/favicon.png"><link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png"><meta name="theme-color" content="#0f5a36"><title>EcoTrack-WCC · AI-Powered Carbon Emission Monitoring System</title>
+<meta name="description" content="Carbon emission monitoring for ground vehicles and aircraft operations at WCC Aeronautical Technological College.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6faf6;--g:#0f5a36;--gd:#1d5a3f;--gl:#e1f1e5;--ink:#0f2433;--mute:#46564e}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:78.72px}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{font-family:Manrope,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;overflow-x:hidden}
+a{color:inherit;text-decoration:none}a:focus-visible,button:focus-visible{outline:3px solid #2bc063;outline-offset:3px}
+.wrap{width:min(1344.8px,92%);margin:auto;position:relative;z-index:2}
+svg.i{width:16.4px;height:16.4px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* hero */
+.hero{position:relative;min-height:clamp(426.4px,62vh,557.6px);padding-top:6.56px;padding-bottom:73.8px;background:linear-gradient(180deg,#eaf5ee 0%,#f2f9f4 60%,var(--bg) 100%);isolation:isolate}
+.scene{background:linear-gradient(160deg,#d6e9dc 0%,#b9d4c3 100%);position:absolute;right:0;top:0;bottom:41px;width:60%;z-index:0;overflow:hidden;border-radius:55% 0 0 0/70% 0 0 0}
+.scene .photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.scene .isl{position:absolute;right:6%;bottom:4%;height:94%;width:auto;max-width:none}
+.scene svg{width:100%;height:100%;display:block}
+.gate{display:none;position:absolute;left:0;top:57.4px;bottom:0;width:calc((100% - min(1344.8px,92%))/2);z-index:0;background:linear-gradient(180deg,#a9d6f2 0,#cfe8f3 45%,#eaf5ea 100%);-webkit-mask-image:linear-gradient(270deg,transparent 0,#000 22%);mask-image:linear-gradient(270deg,transparent 0,#000 22%)}
+.gate svg{width:100%;height:100%;display:block}
+@media(min-width:2100px){.gate{display:block}.leaves{display:none}}
+.ring{position:absolute;right:-6%;top:-18%;width:60vw;height:60vw;border-radius:50%;border:2px solid #ffffffa6;z-index:0}
+.leaves{position:absolute;left:-22px;bottom:123px;width:123px;z-index:1;opacity:.9}
+.curve{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:clamp(49.2px,7.38vw,114.8px);z-index:1}
+.nav{display:flex;align-items:center;gap:16.4px;padding:13.12px 0;border-bottom:1px solid #0f5a3622}
+.logo{display:flex;align-items:center;gap:11.48px;font-size:18.04px;font-weight:800;color:var(--g);letter-spacing:-.3px}.logo img{height:clamp(34px,3.2vw,52px);width:auto;display:block}
+.links{display:flex;gap:4.92px;margin:0 auto}
+.links a{padding:8.2px 14.76px;font-size:12.3px;font-weight:600;color:#1b2f27}.links a:hover{color:var(--g)}.links a.on{box-shadow:inset 0 -2px 0 var(--g)}
+.login{display:flex;align-items:center;gap:8.2px;background:var(--g);color:#fff;border-radius:81.18px;padding:10.66px 21.32px;font-weight:700;font-size:12.3px;box-shadow:0 4.92px 13.12px #0f5a3644}
+.login:hover{background:#0b4a2c}
+.hcopy{padding:clamp(19.68px,2.46vw,39.36px) 0 0;max-width:min(623.2px,56%)}
+.tag{display:inline-flex;align-items:center;gap:8.2px;background:var(--gl);border-radius:81.18px;padding:8.2px 16.4px;font-size:11.48px;font-weight:600;color:#14452b}.tag svg{width:18.04px;height:18.04px}
+h1{margin-top:19.68px}
+h1 .brand{display:block;font-size:clamp(39.36px,5.25vw,82px);font-weight:800;letter-spacing:-2.5px;line-height:1.02;color:var(--g)}
+h1 .sub{display:block;font-size:clamp(22.96px,2.54vw,41px);font-weight:800;letter-spacing:-1px;line-height:1.1;color:var(--ink);margin-top:6.56px}
+.lead{font-size:clamp(13.12px,1.02vw,15.58px);color:#2b3a35;margin-top:21.32px;max-width:492px}
+.cta{display:flex;gap:13.12px;flex-wrap:wrap;margin-top:27.88px}
+.btn{display:inline-flex;align-items:center;gap:9.84px;border-radius:81.18px;padding:13.12px 24.6px;font-weight:700;font-size:13.12px;border:2px solid var(--g)}
+.btn.fill{background:var(--g);color:#fff;box-shadow:0 6.56px 16.4px #0f5a3640}.btn.fill:hover{background:#0b4a2c}
+.btn.line{background:#ffffff80;color:var(--g)}.btn.line:hover{background:#fff}
+/* features */
+#features{margin-top:-50px;position:relative;z-index:3}
+.fgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14.76px;width:min(1344.8px,92%);margin:auto}
+.fc{display:flex;align-items:center;gap:18.04px;background:#fff;border-radius:21.32px;padding:24.6px 22.96px;box-shadow:0 8.2px 27.88px #1a5c3a14}
+.fi{width:65.6px;height:65.6px;flex:none;border-radius:50%;background:var(--gl);display:grid;place-items:center;color:#1e7a47}.fi svg{width:34.44px;height:34.44px}
+.fc h3{font-size:15.58px;font-weight:700}.fc p{font-size:12.3px;color:var(--mute);margin-top:4.92px;line-height:1.45}
+/* stats banner */
+/* about, overview, footer */
+section.blk{padding:clamp(45.92px,5.74vw,82px) 0 0}
+.eyebrow{font-size:10.66px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#1e7a47}
+.blk h2{font-size:clamp(22.96px,2.46vw,34.44px);font-weight:800;letter-spacing:-.8px;margin-top:6.56px;color:var(--ink)}
+.about{display:grid;grid-template-columns:1.2fr 1fr;gap:32.8px;align-items:start}
+.about p{font-size:13.94px;color:#2b3a35;margin-top:13.12px}
+.note{background:#fff;border-radius:19.68px;padding:21.32px 22.96px;box-shadow:0 8.2px 27.88px #1a5c3a12;font-size:12.3px;color:var(--mute)}.note b{color:var(--g);display:block;margin-bottom:4.92px;font-size:13.12px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14.76px;margin-top:24.6px}
+.step{background:#fff;border-radius:21.32px;padding:24.6px;box-shadow:0 8.2px 27.88px #1a5c3a12}
+.step i{font-style:normal;width:36.08px;height:36.08px;border-radius:50%;background:var(--gl);color:#1e7a47;display:grid;place-items:center;font-weight:800;margin-bottom:13.12px}
+.step h3{font-size:16.4px;font-weight:700}.step p{font-size:12.3px;color:var(--mute);margin-top:6.56px}
+.fc{position:relative}.fc p{padding-right:18.04px}
+.go{position:absolute;right:14.76px;bottom:13.12px;width:22.96px;height:22.96px;border:1.5px solid var(--g);border-radius:50%;display:grid;place-items:center;color:var(--g)}.go:hover{background:var(--gl)}.go svg{width:11.48px;height:11.48px}
+h1 .brand{color:var(--ink)}h1 .brand b{color:#1e8a4a}h1 .sub{font-weight:500}
+.goal{display:grid;grid-template-columns:.9fr 1.35fr .8fr;gap:22.96px;align-items:center;margin-top:36.08px}
+.pill{display:inline-block;background:var(--gl);color:#14452b;border-radius:81.18px;padding:4.92px 14.76px;font-weight:700;font-size:12.3px}
+.goal h2{font-size:clamp(22.96px,2.13vw,32.8px);font-weight:700;letter-spacing:-.6px;line-height:1.1;margin-top:11.48px}.goal h2 em{font-style:normal;color:#1e9a4f}
+.goal p{color:var(--mute);margin-top:9.84px;font-size:13.12px;max-width:328px}.goal .btn{margin-top:16.4px;padding:9.84px 19.68px;font-size:12.3px}
+.panel{background:#ecf5ee;border:1px solid #d6e8db;border-radius:21.32px;display:grid;grid-template-columns:repeat(3,1fr);padding-top:21.32px}
+.pstat{text-align:center;padding:0 9.84px 19.68px;color:#1b2f27}.pstat+.pstat{border-left:1px solid #0f5a3622}
+.pstat svg{width:27.88px;height:27.88px;color:#1e7a47}.pstat span{display:block;font-size:12.3px;margin-top:4.92px}.pstat b{display:block;font-size:clamp(24.6px,1.97vw,32.8px);font-weight:700;margin:6.56px 0 2px}.pstat small{font-size:11.48px;color:var(--mute)}
+.status{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:center;gap:6.56px 21.32px;padding:9.84px 13.12px;border-top:1px solid #0f5a3622;font-size:11.48px;font-weight:600}.status[hidden]{display:none}
+.status div{display:flex;align-items:center;gap:8.2px}.status small{font-size:inherit;font-weight:500;color:var(--mute)}
+.dot{width:8.2px;height:8.2px;border-radius:50%;background:#9aa8a0;flex:none}.dot.live{background:#1fb45a;box-shadow:0 0 0 0 #1fb45a66;animation:ping 2.4s ease-out infinite}
+@keyframes ping{70%,100%{box-shadow:0 0 0 7.38px #1fb45a00}}@media(prefers-reduced-motion:reduce){.dot.live{animation:none}}
+.shot{position:relative;aspect-ratio:1.6;min-height:164px;border-radius:18.04px;overflow:hidden;background:linear-gradient(180deg,#9fd0ee 0,#cfe8d8 46%,#3f9a45 47%,#2f8043);box-shadow:0 8.2px 24.6px #1a5c3a26}
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.shot p{position:absolute;left:14.76px;right:14.76px;bottom:18.04px;margin:0;max-width:none;color:#fff;font:700 clamp(21.32px,1.97vw,31.16px)/1 Caveat,cursive;text-shadow:0 2px 8.2px #0006;transform:rotate(-6deg)}
+footer{margin-top:clamp(45.92px,5.74vw,82px);background:#0e4a2b;color:#d8eadf;padding:21.32px 0;font-size:12.3px}
+footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:16.4px;flex-wrap:wrap}
+.fl{display:flex;align-items:center;gap:11.48px}.fl .fm{width:40px;height:40px;padding:4px;background:#fff;border-radius:10px;object-fit:contain}.fl b{color:#fff;font-size:13.12px}.fl i{opacity:.5;font-style:normal}
+footer nav{display:flex;gap:24.6px}footer nav a:hover{text-decoration:underline}
+.soc{display:flex;gap:8.2px}.soc a{width:32.8px;height:32.8px;display:grid;place-items:center;color:#fff;border-radius:50%}.soc a:hover{background:#ffffff1f}.soc svg{width:19.68px;height:19.68px;fill:currentColor}
+@media(max-width:1180px){.fgrid{grid-template-columns:1fr 1fr}.goal{grid-template-columns:1fr 1fr}.shot{grid-column:1/-1}.hcopy{max-width:64%}}
+@media(max-width:900px){.links{display:none}.nav{justify-content:space-between}.scene{width:100%;opacity:.3;border-radius:0}.hcopy{max-width:100%}.about,.steps,.goal,.panel{grid-template-columns:1fr}.pstat+.pstat{border-left:0;border-top:1px solid #0f5a3622;padding-top:14.76px}footer .wrap{justify-content:center}}
+@media(max-width:640px){.fgrid{grid-template-columns:1fr}.logo img{height:34px}.login{padding:9.02px 14.76px}.leaves{display:none}footer nav{gap:14.76px}}
+</style></head>
+<body>
+<svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs><linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#48d276"/><stop offset="1" stop-color="#14864a"/></linearGradient></defs>
+<symbol id="leaf" viewBox="0 0 64 64"><path d="M32 58C14 54 6 38 10 18c18 0 26 14 22 40Z" fill="#3fc86d"/><path d="M32 58c-2-22 8-36 26-38 2 20-8 34-26 38Z" fill="#12803f"/><path d="M32 58C28 44 22 32 12 22M32 58c1-14 8-26 22-34" stroke="#fff" stroke-opacity=".6" stroke-width="1.6" fill="none"/></symbol></svg>
+
+<header class="hero" id="home">
+ <div class="ring" aria-hidden="true"></div>
+ <div class="gate" aria-hidden="true"><svg viewBox="0 0 400 560" preserveAspectRatio="xMinYMax meet">
+  <defs><linearGradient id="lawn2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7cc15a"/><stop offset="1" stop-color="#3f9a45"/></linearGradient>
+  <linearGradient id="fov" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2bc063" stop-opacity=".4"/><stop offset="1" stop-color="#2bc063" stop-opacity=".05"/></linearGradient></defs>
+  <g fill="#fff"><ellipse cx="110" cy="70" rx="95" ry="20" opacity=".9"/><ellipse cx="200" cy="92" rx="66" ry="15" opacity=".9"/><ellipse cx="320" cy="40" rx="70" ry="15" opacity=".7"/></g>
+  <g fill="#2f8043"><circle cx="30" cy="418" r="44"/><circle cx="130" cy="430" r="36"/><circle cx="360" cy="420" r="44"/></g>
+  <g fill="#47a35a"><circle cx="80" cy="396" r="36"/><circle cx="180" cy="406" r="28"/><circle cx="310" cy="394" r="38"/></g>
+  <rect y="440" width="400" height="130" fill="url(#lawn2)"/>
+  <rect y="478" width="400" height="64" fill="#5f7168"/><path d="M0 510H400" stroke="#e9f2ec" stroke-width="3" stroke-dasharray="26 18" opacity=".85"/>
+  <rect x="20" y="318" width="26" height="170" rx="4" fill="#cfdbe3"/><rect x="14" y="308" width="38" height="14" rx="3" fill="#98aab6"/>
+  <rect x="240" y="318" width="26" height="170" rx="4" fill="#cfdbe3"/><rect x="234" y="308" width="38" height="14" rx="3" fill="#98aab6"/>
+  <rect x="14" y="274" width="258" height="36" rx="6" fill="#d3dee5"/><rect x="14" y="270" width="258" height="8" rx="3" fill="#98aab6"/>
+  <text x="143" y="301" text-anchor="middle" font-family="Manrope,sans-serif" font-size="22" font-weight="800" fill="#fff" stroke="#5d7486" stroke-width="1.6" paint-order="stroke">WCC</text>
+  <path d="M322 304 150 472H300Z" fill="url(#fov)"/>
+  <rect x="318" y="300" width="8" height="186" fill="#6b7782"/><rect x="308" y="486" width="28" height="8" rx="3" fill="#6b7782"/>
+  <g transform="rotate(-26 322 298)"><rect x="296" y="288" width="44" height="20" rx="6" fill="#33475a"/><circle cx="298" cy="298" r="6" fill="#8dbbd0"/></g>
+  <path d="M215 466V548" stroke="#1fb45a" stroke-width="3" stroke-dasharray="7 6"/>
+  <rect x="78" y="490" width="104" height="30" rx="9" fill="#e9eff3" stroke="#c9d4dc" stroke-width="2"/><path d="M96 492 108 474h46l14 18Z" fill="#cfe3ee" stroke="#c9d4dc" stroke-width="2"/><circle cx="106" cy="522" r="9" fill="#33475a"/><circle cx="156" cy="522" r="9" fill="#33475a"/>
+  <rect x="68" y="464" width="124" height="68" rx="4" fill="none" stroke="#1fb45a" stroke-width="3"/>
+  <rect x="68" y="442" width="124" height="22" rx="4" fill="#1fb45a"/><text x="130" y="458" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12.5" font-weight="700" fill="#fff">Car · Incoming</text>
+ </svg></div>
+ <div class="scene" aria-hidden="true"><img class="isl" src="assets/img/hero-island.svg" alt=""></div>
+ <svg class="leaves" viewBox="0 0 150 300" aria-hidden="true"><path d="M-10 280C-14 190 30 120 90 70c14 90-30 170-100 210Z" fill="#cfe8d6" opacity=".9"/><path d="M-10 300C0 250 40 220 100 214c-6 40-40 76-110 86Z" fill="#b6dcc3" opacity=".9"/></svg>
+
+ <div class="wrap">
+  <nav class="nav" aria-label="Main">
+   <a class="logo" href="#home" aria-label="EcoTrack-WCC home"><img src="assets/img/logo-horizontal.png" alt="EcoTrack-WCC"></a>
+   <div class="links"><a class="on" href="#home" aria-current="page">Home</a><a href="#about">About</a><a href="#features">Features</a><a href="#overview">System Overview</a><a href="#contact">Contact</a></div>
+   <a class="login" href="login.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" fill="currentColor"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Login <span aria-hidden="true">→</span></a>
+  </nav>
+  <div class="hcopy">
+   <span class="tag"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#leaf"/></svg>Sustainable Campus. Greener Tomorrow.</span>
+   <h1><span class="brand">EcoTrack-<b>WCC</b></span><span class="sub">AI-Powered Carbon Emission Monitoring System</span></h1>
+   <p class="lead">A smart and efficient solution for tracking carbon emissions from ground vehicles and aircraft operations at WCC Aeronautical Technological College.</p>
+   <div class="cta"><a class="btn fill" href="pages/dashboard.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M12 20V4M19 20v-6" stroke-width="3"/></svg>Explore the System <span aria-hidden="true">→</span></a>
+   <a class="btn line" href="#overview"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:24px;height:24px"><circle cx="12" cy="12" r="9"/><path d="m10 8.5 5.5 3.5-5.5 3.5z" fill="currentColor"/></svg>Watch Demo</a></div>
+   
+  </div>
+  
+ </div>
+ <svg class="curve" viewBox="0 0 1600 140" preserveAspectRatio="none" aria-hidden="true"><path d="M0 100C260 40 560 130 900 100S1440 30 1600 60V140H0Z" fill="#cfe9d8" opacity=".75"/><path d="M0 120C300 80 640 140 1000 118S1460 70 1600 90V140H0Z" fill="#f6faf6"/></svg>
+</header>
+
+<main>
+<section id="features" aria-label="Features"><div class="fgrid">
+ <article class="fc"><span class="fi"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 6h14l2.2 6.2c.5.4.8 1 .8 1.8V18a1 1 0 0 1-1 1h-1.5a1 1 0 0 1-1-1v-1H6.5v1a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-4c0-.8.3-1.4.8-1.8Z"/><path d="M6.8 8h10.4l1.2 3.2H5.6Z" fill="#e1f1e5"/><circle cx="7" cy="14" r="1.4" fill="#e1f1e5"/><circle cx="17" cy="14" r="1.4" fill="#e1f1e5"/></svg></span><div><h3>AI Vehicle Detection</h3><p>Automatically detect and count campus vehicles.</p></div><a class="go" href="#overview" aria-label="Learn more: AI Vehicle Detection"><svg viewBox="0 0 24 24" class="i" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></article>
+ <article class="fc"><span class="fi"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 14 3 11V9l7 1 3-6h2l-1 7 6 2v2l-6-1-1 5 2 1v1l-3-1-3 1v-1l2-1Z"/></svg></span><div><h3>Aircraft Monitoring</h3><p>Log aircraft activities and compute emissions.</p></div><a class="go" href="#overview" aria-label="Learn more: Aircraft Monitoring"><svg viewBox="0 0 24 24" class="i" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></article>
+ <article class="fc"><span class="fi"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 19C5 10 11 5 20 4c0 9-5 15-13 15Z"/><path d="M5 19c3-5 6-8 10-10" stroke="#e1f1e5" fill="none" stroke-width="1.5"/></svg></span><div><h3>Carbon Footprint</h3><p>Estimate CO₂ emissions with real-time data.</p></div><a class="go" href="#overview" aria-label="Learn more: Carbon Footprint"><svg viewBox="0 0 24 24" class="i" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></article>
+ <article class="fc"><span class="fi"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="4" y="11" width="4" height="9" rx="1"/><rect x="10" y="4" width="4" height="16" rx="1"/><rect x="16" y="9" width="4" height="11" rx="1"/></svg></span><div><h3>Insightful Analytics</h3><p>View reports and trends in an easy dashboard.</p></div><a class="go" href="#overview" aria-label="Learn more: Insightful Analytics"><svg viewBox="0 0 24 24" class="i" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></article>
+</div></section>
+
+<div class="wrap"><section class="goal" aria-label="Our goal">
+ <div><span class="pill">Our Goal</span><h2>A Greener Campus for a <em>Sustainable</em> Future</h2><p>Together, we can reduce carbon emissions and build an environmentally responsible community.</p><a class="btn fill" href="#about">Learn More <span aria-hidden="true">→</span></a></div>
+ <!-- sample numbers for the design; connect to live data later -->
+ <div class="panel">
+  <div class="pstat"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 19C5 10 11 5 20 4c0 9-5 15-13 15Z"/></svg><span>Reduce Emissions</span><b>-8%</b><small>vs. last month</small></div>
+  <div class="pstat"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 6h14l2.2 6.2c.5.4.8 1 .8 1.8V18a1 1 0 0 1-1 1h-1.5a1 1 0 0 1-1-1v-1H6.5v1a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-4c0-.8.3-1.4.8-1.8Z"/></svg><span>Monitored Vehicles</span><b>1,248</b><small>this month</small></div>
+  <div class="pstat"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 14 3 11V9l7 1 3-6h2l-1 7 6 2v2l-6-1-1 5 2 1v1l-3-1-3 1v-1l2-1Z"/></svg><span>Aircraft Operations</span><b>18</b><small>this month</small></div>
+  <div class="status" id="status" role="status" hidden>
+    <div><span class="dot" id="camDot" aria-hidden="true"></span><span id="camTxt"></span></div>
+    <div><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px;color:#1e7a47"><path d="M10 14 3 11V9l7 1 3-6h2l-1 7 6 2v2l-6-1-1 5 2 1v1l-3-1-3 1v-1l2-1Z" fill="currentColor" stroke="none"/></svg><span id="airTxt"></span></div>
+   </div>
+ </div>
+ <div class="shot"><img src="assets/img/campus.jpg" alt="" onerror="this.remove()"><p>Track Today.<br>Greener Tomorrow.</p></div>
+</section></div>
+
+<div class="wrap">
+ <section class="blk about" id="about"><div><span class="eyebrow">About the project</span><h2>Making campus emissions visible</h2>
+  <p>EcoTrack-WCC is a capstone project for WCC Aeronautical Technological College. A gate camera with AI counts incoming and outgoing ground vehicles, while authorized staff and students log aircraft activity by hand. Both are turned into estimated CO₂e and shown together in one dashboard with summary reports.</p></div>
+  <div class="note"><b>Good to know</b>Results are calculated estimates for academic demonstration and campus sustainability tracking. They are not certified regulatory or airworthiness records.</div></section>
+
+ <section class="blk" id="overview"><span class="eyebrow">System overview</span><h2>How EcoTrack-WCC works</h2>
+  <div class="steps">
+   <article class="step"><i>1</i><h3>Count ground vehicles</h3><p>A camera at the campus gate lets AI detect cars, vans, motorcycles and trucks, and separate incoming from outgoing traffic.</p></article>
+   <article class="step"><i>2</i><h3>Log aircraft activity</h3><p>Authorized users enter aircraft type, operation and flight or ground-run hours, or fuel used, in a simple form.</p></article>
+   <article class="step"><i>3</i><h3>Calculate and monitor</h3><p>Editable emission factors turn every record into CO₂e. Totals, breakdowns and date-filtered reports appear on one dashboard.</p></article>
+  </div></section>
+</div>
+</main>
+
+<footer id="contact"><div class="wrap">
+ <div class="fl"><img class="fm" src="assets/img/logo-mark.png" alt=""><b>EcoTrack-WCC</b><i>|</i><span>WCC Aeronautical Technological College</span></div>
+ <nav aria-label="Footer"><a href="#home">Home</a><a href="#about">About</a><a href="#features">Features</a><a href="#contact">Contact</a></nav>
+ <!-- replace each href with the real page or address -->
+ <div class="soc"><a href="#contact" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H7v4h3v8h4v-8h3l1-4h-4V8.5c0-.3.2-.5.5-.5Z"/></svg></a><a href="#contact" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8ZM10 15V9l5 3Z"/></svg></a><a href="#contact" aria-label="Email"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="m3 7 9 6 9-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></a></div>
+</div></footer>
+<script>
+// Landing-page status strip: shows only if api/status.php answers, so it never displays made-up status.
+(()=>{const $=id=>document.getElementById(id);
+fetch('api/status.php').then(r=>r.ok?r.json():Promise.reject()).then(d=>{
+ const ago=s=>s<60?'just now':s<3600?Math.round(s/60)+' min ago':Math.round(s/3600)+' h ago';
+ if(d.camera_live){$('camDot').classList.add('live');$('camTxt').innerHTML='Gate camera live <small>· last count '+ago(d.camera_age)+'</small>'}
+ else if(d.camera_last){$('camTxt').innerHTML='Gate camera idle <small>· last count '+d.camera_last+'</small>'}
+ else{$('camTxt').innerHTML='Gate camera <small>· no counts recorded yet</small>'}
+ $('airTxt').innerHTML=d.aircraft_last?'Last aircraft log <small>· '+d.aircraft_last+'</small>':'Aircraft log <small>· no entries yet</small>';
+ $('status').hidden=false}).catch(()=>{});
+})();
+</script>
+</body></html>

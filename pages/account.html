@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="../assets/css/app.css"><link rel="icon" href="../assets/img/favicon.ico" sizes="any"><link rel="icon" type="image/png" href="../assets/img/favicon.png"><link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png"><meta name="theme-color" content="#0f5a36"><title>Account · EcoTrack-WCC</title></head>
+<body><div class="shell"><nav class="rail" id="rail" aria-label="Main"></nav><script src="../assets/js/nav.js"></script>
+<main>
+<section class="top"><h1 class="title">My account</h1><p class="sub" id="who"></p></section>
+<form class="card narrow" id="f" novalidate><h2>Change password</h2>
+ <label for="c">Current password</label><input id="c" type="password" autocomplete="current-password">
+ <label for="n">New password (at least 8 characters)</label><input id="n" type="password" autocomplete="new-password">
+ <label for="n2">Repeat new password</label><input id="n2" type="password" autocomplete="new-password">
+ <div class="err" id="err" role="alert"></div><button class="btn lime" type="submit">Update password</button></form>
+</main></div>
+<script>
+const $=id=>document.getElementById(id),{toast,esc}=U;
+U.me.then(m=>{$('who').innerHTML=esc(m.name)+' · '+esc(m.email)+' <span class="badge">'+esc(m.role)+'</span>'});
+$('f').onsubmit=async e=>{e.preventDefault();$('err').textContent='';
+ if($('n').value!==$('n2').value){$('err').textContent='The new passwords do not match';return}
+ const r=await fetch('../api/auth.php?action=password',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({current:$('c').value,new:$('n').value})});
+ const j=await r.json();if(!r.ok){$('err').textContent=j.error;return}
+ toast('Password updated');$('f').reset()};
+</script></body></html>

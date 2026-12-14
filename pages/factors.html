@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="../assets/css/app.css"><link rel="icon" href="../assets/img/favicon.ico" sizes="any"><link rel="icon" type="image/png" href="../assets/img/favicon.png"><link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png"><meta name="theme-color" content="#0f5a36"><title>Emission factors · EcoTrack-WCC</title></head>
+<body><div class="shell"><nav class="rail" id="rail" aria-label="Main"></nav><script src="../assets/js/nav.js"></script>
+<main>
+<section class="top"><h1 class="title">Emission factors</h1><p class="sub">These values drive every calculation. Changing a factor affects new entries only; saved records keep the value they were calculated with.</p></section>
+<section class="card"><h2>Ground vehicles</h2><p class="sub">Per vehicle pass counted at the gate.</p><div style="overflow-x:auto"><table>
+ <thead><tr><th>Vehicle class</th><th>Factor</th><th>Unit</th><th>Notes</th><th></th></tr></thead><tbody id="veh"></tbody></table></div></section>
+<section class="card"><h2>Aircraft and fuel profiles</h2><p class="sub">Per hour of operation or per litre of fuel.</p><div style="overflow-x:auto"><table>
+ <thead><tr><th>Profile</th><th>Factor</th><th>Unit</th><th>Notes</th><th></th></tr></thead><tbody id="air"></tbody></table></div></section>
+<form class="card" id="add" novalidate><h2>Add an aircraft or fuel profile</h2>
+ <div class="row3"><div><label for="n">Name</label><input id="n" placeholder="e.g. Cessna 152"></div>
+ <div><label for="u">Measured per</label><select id="u" class="f"><option value="kg CO2e/hour">Hour</option><option value="kg CO2e/litre">Litre of fuel</option></select></div>
+ <div><label for="v">Factor</label><input id="v" type="number" step="any" min="0"></div></div>
+ <label for="nt">Notes (optional)</label><input id="nt">
+ <div class="err" id="err" role="alert"></div><button class="btn lime" type="submit">Add profile</button></form>
+</main></div>
+<script>
+const $=id=>document.getElementById(id),{esc,pretty,toast}=U;
+const ro=()=>U.role==='admin'?'':' disabled';
+const J=(m,u,b)=>fetch(u,{method:m,headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});
+function draw(el,type,F){$(el).innerHTML=F.filter(f=>f.type===type).map(f=>'<tr data-id="'+f.factor_id+'"><td>'+esc(pretty(f.category))+'</td><td><input class="fv"'+ro()+' type="number" step="any" min="0" value="'+f.emission_factor+'" aria-label="Factor for '+esc(pretty(f.category))+'"></td><td>'+esc(f.unit)+'</td><td><input class="nt"'+ro()+' style="min-width:150px;width:100%" value="'+esc(f.notes||'')+'" aria-label="Notes for '+esc(pretty(f.category))+'"></td><td>'+(ro()?'':'<button class="btn ghost sm">Save</button>')+'</td></tr>').join('')}
+async function load(){await U.me;document.getElementById('add').hidden=U.role!=='admin';const F=await (await fetch('../api/factors.php')).json();draw('veh','vehicle',F);draw('air','aircraft',F)}
+load();
+document.addEventListener('click',async e=>{const b=e.target.closest('button.sm');if(!b)return;const tr=b.closest('tr');
+ const r=await J('PUT','../api/factors.php?id='+tr.dataset.id,{emission_factor:tr.querySelector('.fv').value,notes:tr.querySelector('.nt').value});
+ toast(r.ok?'Factor saved':(await r.json()).error)});
+$('add').onsubmit=async e=>{e.preventDefault();$('err').textContent='';
+ const r=await J('POST','../api/factors.php',{name:$('n').value,unit:$('u').value,emission_factor:$('v').value,notes:$('nt').value});
+ if(!r.ok){$('err').textContent=(await r.json()).error;return}
+ toast('Profile added');$('add').reset();load()};
+</script></body></html>

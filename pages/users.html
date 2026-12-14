@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="../assets/css/app.css"><link rel="icon" href="../assets/img/favicon.ico" sizes="any"><link rel="icon" type="image/png" href="../assets/img/favicon.png"><link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png"><meta name="theme-color" content="#0f5a36"><title>Users · EcoTrack-WCC</title></head>
+<body><div class="shell"><nav class="rail" id="rail" aria-label="Main"></nav><script src="../assets/js/nav.js"></script>
+<main>
+<section class="top"><h1 class="title">Users</h1><p class="sub">Admin: full access. Encoder: can log aircraft activity. Viewer: can only look at dashboards and records.</p></section>
+<section class="card"><div style="overflow-x:auto"><table>
+ <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Status</th><th>New password</th><th></th></tr></thead><tbody id="rows"></tbody></table></div></section>
+<form class="card" id="add" novalidate><h2>Add a user</h2>
+ <div class="row3"><div><label for="n">Name</label><input id="n"></div><div><label for="e">Email</label><input id="e" type="email"></div>
+ <div><label for="r">Role</label><select id="r" class="f"><option>viewer</option><option>encoder</option><option>admin</option></select></div></div>
+ <label for="p">Temporary password (at least 8 characters)</label><input id="p" type="password" autocomplete="new-password">
+ <div class="err" id="err" role="alert"></div><button class="btn lime" type="submit">Add user</button></form>
+</main></div>
+<script>
+const $=id=>document.getElementById(id),{esc,toast}=U;
+const J=(m,u,b)=>fetch(u,{method:m,headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});
+const sel=(o,v,c)=>'<select class="f '+c+'">'+o.map(x=>'<option'+(x===v?' selected':'')+'>'+x+'</option>').join('')+'</select>';
+async function load(){await U.me;if(U.role!=='admin'){location.href='dashboard.html';return}
+ const L=await (await fetch('../api/users.php')).json();
+ $('rows').innerHTML=L.map(u=>{const me=u.id===U.user.id;return '<tr data-id="'+u.id+'"><td>'+esc(u.name)+(me?'<span class="badge">You</span>':'')+'</td><td>'+esc(u.email)+'</td><td>'+(me?esc(u.role):sel(['admin','encoder','viewer'],u.role,'r'))+'</td><td>'+(me?esc(u.status):sel(['active','inactive'],u.status,'s'))+'</td><td><input class="pw" type="password" style="width:170px" autocomplete="new-password" placeholder="Leave blank to keep" aria-label="New password for '+esc(u.name)+'"></td><td><button class="btn ghost sm">Save</button></td></tr>'}).join('')}
+load();
+document.addEventListener('click',async e=>{const b=e.target.closest('button.sm');if(!b)return;const tr=b.closest('tr');
+ const r=await J('PUT','../api/users.php?id='+tr.dataset.id,{role:tr.querySelector('.r')?.value,status:tr.querySelector('.s')?.value,password:tr.querySelector('.pw').value});
+ toast(r.ok?'User saved':(await r.json()).error);if(r.ok)tr.querySelector('.pw').value=''});
+$('add').onsubmit=async e=>{e.preventDefault();$('err').textContent='';
+ const r=await J('POST','../api/users.php',{name:$('n').value,email:$('e').value,role:$('r').value,password:$('p').value});
+ if(!r.ok){$('err').textContent=(await r.json()).error;return}
+ toast('User added');$('add').reset();load()};
+</script></body></html>

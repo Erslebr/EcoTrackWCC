@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="../assets/css/app.css"><link rel="icon" href="../assets/img/favicon.ico" sizes="any"><link rel="icon" type="image/png" href="../assets/img/favicon.png"><link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png"><meta name="theme-color" content="#0f5a36"><title>Aircraft log · EcoTrack-WCC</title></head>
+<body><div class="shell"><nav class="rail" id="rail" aria-label="Main"></nav><script src="../assets/js/nav.js"></script>
+<main>
+<section class="top"><h1 class="title">Aircraft log</h1><p class="sub">Enter aircraft activity by hand. The emission is calculated from the current emission factor.</p></section>
+<section class="grid2">
+ <form class="card" id="f" novalidate>
+  <h2>New entry</h2>
+  <label for="date">Date</label><input id="date" type="date">
+  <label for="type">Aircraft / fuel profile</label><select id="type" class="f"></select>
+  <label for="op">Operation</label><select id="op" class="f"><option>Taxi</option><option>Ground run</option><option selected>Training sortie</option><option>Other</option></select>
+  <label for="val" id="valLbl">Duration (hours)</label><input id="val" type="number" step="0.01" min="0" inputmode="decimal">
+  <div class="err" id="err" role="alert"></div>
+  <button class="btn lime" type="submit">Save entry</button>
+ </form>
+ <div class="card prev"><h2>Estimated emission</h2>
+  <div class="big"><span id="est">0</span> <small>kg CO₂e</small></div>
+  <p class="sub" id="how">Enter an amount to see the estimate.</p></div>
+</section>
+<section class="card"><h2>Recent entries</h2><div style="overflow-x:auto"><table>
+ <thead><tr><th>Date</th><th>Aircraft</th><th>Operation</th><th>Amount</th><th>kg CO₂e</th><th>Logged by</th><th></th></tr></thead><tbody id="rows"></tbody></table>
+ <p class="sub" id="empty" hidden>No entries yet. Save the first one using the form.</p></div></section>
+</main></div>
+<script>
+const $=id=>document.getElementById(id),{esc,pretty,toast}=U;let F=[];
+const today=(()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')})();
+const cur=()=>F.find(f=>f.category===$('type').value);
+const isL=f=>f&&f.unit.endsWith('litre');
+function sync(){const f=cur();if(!f)return;$('valLbl').textContent=isL(f)?'Fuel used (litres)':'Duration (hours)';
+ const v=parseFloat($('val').value);$('est').textContent=v>0?(v*f.emission_factor).toLocaleString(undefined,{maximumFractionDigits:2}):'0';
+ $('how').textContent=v>0?v+' × '+f.emission_factor+' '+f.unit:'Enter an amount to see the estimate.'}
+async function loadLogs(){await U.me;const r=await (await fetch('../api/aircraft.php')).json();
+ $('empty').hidden=r.length>0;
+ $('rows').innerHTML=r.map(x=>'<tr><td>'+esc(x.date)+'</td><td>'+esc(pretty(x.aircraft_type))+'</td><td>'+esc(x.operation_type)+'</td><td>'+x.activity_value+(x.unit&&x.unit.endsWith('litre')?' L':' h')+'</td><td>'+Math.round(x.co2e*100)/100+'</td><td>'+esc(x.by||'')+'</td><td>'+(U.role==='admin'||(U.role==='encoder'&&x.uid===U.user.id)?'<button class="x" data-id="'+x.id+'">Delete</button>':'')+'</td></tr>').join('')}
+(async()=>{await U.me;if(U.role==='viewer')$('f').closest('section').hidden=true;F=(await (await fetch('../api/factors.php')).json()).filter(f=>f.type==='aircraft');
+ $('type').innerHTML=F.map(f=>'<option value="'+esc(f.category)+'">'+esc(pretty(f.category))+'</option>').join('');
+ $('date').value=today;$('date').max=today;sync();loadLogs()})();
+$('type').onchange=$('val').oninput=sync;
+$('f').onsubmit=async e=>{e.preventDefault();$('err').textContent='';
+ const r=await fetch('../api/aircraft.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({date:$('date').value,aircraft_type:$('type').value,operation_type:$('op').value,activity_value:$('val').value})});
+ const j=await r.json();if(!r.ok){$('err').textContent=j.error;return}
+ toast('Saved. '+Math.round(j.computed_co2e*100)/100+' kg CO₂e');$('val').value='';sync();loadLogs()};
+$('rows').onclick=async e=>{const b=e.target.closest('.x');if(!b||!confirm('Delete this entry?'))return;
+ await fetch('../api/aircraft.php?id='+b.dataset.id,{method:'DELETE'});toast('Entry deleted');loadLogs()};
+</script></body></html>
